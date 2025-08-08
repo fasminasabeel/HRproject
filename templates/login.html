@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles1.css' %}"/>
+    <script src="https://kit.fontawesome.com/a2d1d5f4f8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <div class="login-img">
+                <img src="{% static 'images/logg.jpg' %}" alt="Login Image">
+            </div>
+            <div class="login-form">
+                <h2>Welcome Back :)</h2>
+                <p>To keep connected with us please login with your personal info.</p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        
+                        <input type="text" name="username" placeholder="User name" required>
+                    </div>
+                    <div class="form-group">
+                    
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                     
+                     <div id="captcha-text" class="captcha-code">AB12C</div>
+
+                    <div class="captcha-group">
+                         <i class="fas fa-shield-alt icon"></i>
+                         <input type="text" name="captcha_input" placeholder="Enter your captcha" required />
+                         <span id="captcha-refresh" title="Refresh">&#x21bb;</span>
+                     </div>
+
+                    {% if error %}
+                        <p style="color: red;">{{ error }}</p>
+                    {% endif %}
+
+                    <button class="btn" type="submit">Login</button>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+    <script src="{staic 'js/main.js'}"></script>
+</body>
+</html>
